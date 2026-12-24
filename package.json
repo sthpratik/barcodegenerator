@@ -5,11 +5,11 @@
   "main": "dist/app.js",
   "scripts": {
     "build": "npm run clean && tsc && npm run copy-files && npm run copy-views ",
-    "clean": "rm -rf ./dist",
-    "copy-files": "cp -a ./src/public/ ./dist/public",
-    "copy-views": "cp -a ./src/views/ ./dist/views",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "copy-files": "node -e \"require('fs').cpSync('./src/public','./dist/public',{recursive:true,force:true})\"",
+    "copy-views": "node -e \"require('fs').cpSync('./src/views','./dist/views',{recursive:true,force:true})\"",
     "start": " tsc | tsc-watch --onSuccess 'node dist/app.js'",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node -e \"console.log('No tests specified')\""
   },
   "author": "",
   "license": "ISC",
@@ -37,5 +37,8 @@
     "ts-node": "^10.9.1",
     "tsc-watch": "^6.0.0",
     "typescript": "^5.0.2"
+  },
+  "engines": {
+    "node": ">=26.0.0"
   }
 }
